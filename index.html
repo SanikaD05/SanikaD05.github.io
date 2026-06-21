@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanika Dange — Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1f2937;
+    --border: rgba(255,255,255,0.08);
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 14px;
+    color: var(--accent); text-decoration: none; letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  section { padding: 6rem 2rem; max-width: 780px; margin: 0 auto; }
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding-top: 7rem;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; color: var(--accent2);
+    margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before {
+    content: ''; display: inline-block; width: 28px; height: 1px; background: var(--accent2);
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 600;
+    line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1.25rem;
+  }
+  h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 16px; color: var(--muted); max-width: 520px;
+    line-height: 1.75; margin-bottom: 2.5rem;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 20px; border-radius: 6px;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #0d1117; }
+  .btn-primary:hover { background: #79b8ff; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .scroll-hint {
+    margin-top: 4rem; display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  .scroll-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .sec-label {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    margin-bottom: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 2rem; letter-spacing: -0.02em; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-stats { display: flex; flex-direction: column; gap: 12px; }
+  .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; }
+  .stat-val { font-size: 1.4rem; font-weight: 600; color: var(--accent); font-family: var(--mono); }
+  .stat-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .skill-group { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .skill-group-title {
+    font-size: 11px; font-family: var(--mono); color: var(--accent2);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; padding: 3px 9px;
+    background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2);
+    border-radius: 20px; color: var(--text);
+  }
+  .projects-list { display: flex; flex-direction: column; gap: 16px; }
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 22px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card:hover { border-color: rgba(88,166,255,0.4); transform: translateY(-2px); }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--accent); opacity: 0; transition: opacity 0.2s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .project-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-tag {
+    font-family: var(--mono); font-size: 11px; color: var(--accent2);
+    background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.2);
+    border-radius: 4px; padding: 2px 7px;
+  }
+  .project-link {
+    font-size: 12px; color: var(--accent); text-decoration: none;
+    white-space: nowrap; display: flex; align-items: center; gap: 4px;
+  }
+  .project-link:hover { text-decoration: underline; }
+  .project-badge {
+    font-size: 10px; padding: 3px 8px; border-radius: 20px;
+    background: rgba(63,185,80,0.12); color: var(--accent2);
+    border: 1px solid rgba(63,185,80,0.25);
+    font-family: var(--mono); white-space: nowrap;
+  }
+  .contact-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2.5rem; text-align: center;
+  }
+  .contact-box p { color: var(--muted); margin-bottom: 1.75rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 1.5rem; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--text); text-decoration: none;
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 6px; transition: border-color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-mail { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  footer {
+    border-top: 1px solid var(--border); text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--muted); font-family: var(--mono);
+  }
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    section { padding: 4rem 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Sanika.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="eyebrow">available for internship · Jul 2026</div>
+  <h1>Hi, I'm <span>Sanika Dange</span>.<br>I build things for the web.</h1>
+  <p class="hero-sub">
+    A <strong>Computer Science student</strong> with hands-on project experience in
+    <strong>Java, Spring Boot, and Python</strong>. I've built and deployed full-stack apps on AWS
+    and explored deep learning through academic and research projects.
+    Currently looking for a <strong>6-month internship</strong> where I can contribute, learn fast, and grow.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#projects">See my projects</a>
+    <a class="btn btn-ghost" href="mailto:sgdange2005@gmail.com">Get in touch</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    scroll to explore
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-label fade-in">about me</div>
+  <h2 class="fade-in">A quick introduction</h2>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>I'm a pre-final year Computer Science student who genuinely enjoys <strong>turning ideas into working software</strong>. My core strength is backend development — designing REST APIs, working with relational databases, and deploying on cloud platforms.</p>
+      <p>I've worked on <strong>machine learning projects</strong> as part of coursework and a research collaboration — training LSTM models and applying computer vision to drone navigation. I'm at the beginning of my ML journey, but I learn by doing and find the space fascinating.</p>
+      <p>Outside code: I play <strong>cricket</strong> at a trained level and football at university. I bring the same persistence I apply to sport to every technical problem I encounter.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-val">8.61</div>
+        <div class="stat-desc">CGPA · B.Tech CS</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">4</div>
+        <div class="stat-desc">Projects built end-to-end</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">AWS</div>
+        <div class="stat-desc">Deployed live platform · S3 + Amplify</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">Jul '26</div>
+        <div class="stat-desc">Available to start</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-label fade-in">what I work with</div>
+  <h2 class="fade-in">Skills</h2>
+  <div class="skills-grid fade-in">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">Java</span><span class="tag">Python</span>
+        <span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">C++</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Backend</div>
+      <div class="skill-tags">
+        <span class="tag">Spring Boot</span><span class="tag">REST APIs</span>
+        <span class="tag">JPA / Hibernate</span><span class="tag">JDBC</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span>
+        <span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Vue</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Database & Cloud</div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span><span class="tag">PostgreSQL</span>
+        <span class="tag">AWS S3</span><span class="tag">AWS Amplify</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools & Design</div>
+      <div class="skill-tags">
+        <span class="tag">Git / GitHub</span><span class="tag">Docker</span>
+        <span class="tag">Figma</span><span class="tag">OpenCV</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">ML / AI (Academic)</div>
+      <div class="skill-tags">
+        <span class="tag">LSTM</span><span class="tag">Deep Learning</span>
+        <span class="tag">Computer Vision</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-label fade-in">things I've built</div>
+  <h2 class="fade-in">Projects</h2>
+  <div class="projects-list fade-in">
+
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Solo Travel Community Platform</div>
+          <span class="project-badge">Deployed · Live on AWS</span>
+        </div>
+        <a class="project-link" href="https://github.com/SanikaD05/SoloTravelCommunity" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">A full-stack web platform for solo travellers — built with HTML, CSS, JavaScript, and MySQL, deployed on AWS using S3 and Amplify. Handles dynamic content and user interactions with a cloud-hosted backend.</p>
+      <div class="project-stack">
+        <span class="stack-tag">HTML/CSS/JS</span><span class="stack-tag">MySQL</span>
+        <span class="stack-tag">AWS S3</span><span class="stack-tag">AWS Amplify</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">CSE Connect — Department Management System</div>
+          <span class="project-badge">Full Stack</span>
+        </div>
+        <a class="project-link" href="https://github.com/RiaModak/CSE_Connect" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="project-desc">A REST API backend in Java and Spring Boot for managing student records with full CRUD functionality. Integrated MySQL using JPA/Hibernate for ORM, with a frontend interface for end-to-end data management.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Java</span><span class="stack-tag">Spring Boot</span>
+        <span class="stack-tag">MySQL</span><span class="stack-tag">JPA/Hibernate</span><span class="stack-tag">REST API</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Text-to-Audio Generation using LSTM</div>
+          <span class="project-badge">Academic · Deep Learning</span>
+        </div>
+      </div>
+      <p class="project-desc">Implemented and trained an LSTM-based model in Python to convert text sequences into audio output — as part of coursework. Gave me hands-on exposure to sequence modeling, recurrent neural networks, and signal processing.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">LSTM</span>
+        <span class="stack-tag">Deep Learning</span><span class="stack-tag">Sequence Modeling</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Adaptive Fusion Model for Drone Navigation</div>
+          <span class="project-badge">Research Collaboration</span>
+        </div>
+      </div>
+      <p class="project-desc">Contributed to a research project building a fusion model for drone navigation, combining frame-based and event-based camera data using Python and OpenCV. Applied computer vision techniques to improve object detection in dynamic environments.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">OpenCV</span>
+        <span class="stack-tag">Computer Vision</span><span class="stack-tag">Research</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-label fade-in">get in touch</div>
+  <h2 class="fade-in">Contact</h2>
+  <div class="contact-box fade-in">
+    <p>I'm actively looking for a 6-month internship starting July 2026. If you're building something interesting and need someone who'll learn fast and contribute genuinely — let's talk.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:sgdange2005@gmail.com">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Email me
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/sanika-dange" target="_blank">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-link" href="https://github.com/SanikaD05" target="_blank">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+    <div class="contact-mail">sgdange2005@gmail.com · +91 98903 17180</div>
+  </div>
+</section>
+
+<footer>
+  built by Sanika Dange · 2026
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
